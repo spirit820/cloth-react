@@ -5,7 +5,7 @@ const Footer = () => {
     <div>
       <footer className="footer">
         <p>
-          © э т о p r o с т и л ь. 2026 <br />
+          ©  э т о p r o с т и л ь. 2026 <br />
           Все права защищены.{' '}
         </p>
       </footer>
