@@ -62,15 +62,43 @@ const CartBadge = styled.span`
   left: 48px;
 `;
 
+const AuthButton = styled.button`
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+`;
+
 const Header = () => {
-  const { cart } = useAppContext();
+  const { cart, user, logout } = useAppContext();
+
+  const handleLogout = () => {
+    logout(); // Вызываем функцию выхода из контекста
+  };
 
   return (
     <StyledHeader>
-      <Logo>э т о p r o с т и л ь</Logo>
+      <Logo>этопростостиль</Logo>
       <Nav>
         <StyledLink to="/">Главная</StyledLink>
         <StyledLink to="/products">Товары</StyledLink>
+
+        {user ? (
+          <>
+            <StyledLink to="/dashboard">Личный кабинет</StyledLink>
+            <AuthButton onClick={handleLogout}>Выйти</AuthButton>
+          </>
+        ) : (
+          <StyledLink to="/login">Войти</StyledLink>
+        )}
+
         <StyledLink to="/cart">
           Корзина
           {cart.length > 0 && <CartBadge>{cart.length}</CartBadge>}
@@ -81,3 +109,5 @@ const Header = () => {
 };
 
 export default Header;
+
+
